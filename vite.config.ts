@@ -9,7 +9,8 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 // https://vite.dev/config/
-// For GitHub Pages, set base to your repo name: '/it-qan-track/'
+// GitHub Pages Configuration
+// Change base to '/your-repo-name/' when deploying to GitHub Pages
 export default defineConfig({
   plugins: [react(), tailwindcss(), viteSingleFile()],
   resolve: {
@@ -17,5 +18,10 @@ export default defineConfig({
       "@": path.resolve(__dirname, "src"),
     },
   },
-  base: '/', // Change to '/your-repo-name/' for GitHub Pages
+  base: '/', // For custom domain, keep as '/'
+  build: {
+    outDir: 'dist',
+    sourcemap: false,
+    minify: 'terser',
+  },
 });
